@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Electricity Bill Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 400px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #e8f5e9;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Electricity Bill Calculator</h2>
+    <form id="billForm">
+      <label>Customer ID:</label>
+      <input type="text" id="custId" required>
+      <label>Customer Name:</label>
+      <input type="text" id="custName" required>
+      <label>Type of Connection:</label>
+      <select id="connectionType" required>
+        <option value="">--Select--</option>
+        <option value="house">House</option>
+        <option value="commercial">Commercial</option>
+      </select>
+      <label>Number of Units:</label>
+      <input type="number" id="units" min="0" required>
+      <button type="button" onclick="calculateBill()">Calculate Bill</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateBill() {
+      const custId = document.getElementById("custId").value;
+      const custName = document.getElementById("custName").value;
+      const type = document.getElementById("connectionType").value;
+      const units = parseInt(document.getElementById("units").value);
+
+      if (!custId || !custName || !type || isNaN(units)) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      let rate = 0;
+
+      if (type === "house") {
+        if (units <= 10) rate = 5;
+        else if (units <= 100) rate = 10;
+        else if (units <= 200) rate = 30;
+        else rate = 80;
+      } else if (type === "commercial") {
+        if (units <= 10) rate = 10;
+        else if (units <= 100) rate = 20;
+        else if (units <= 200) rate = 60;
+        else rate = 100;
+      }
+
+      const totalBill = units * rate;
+      document.getElementById("result").innerHTML = `
+        <strong>Bill Details:</strong><br>
+        Customer ID: ${custId}<br>
+        Customer Name: ${custName}<br>
+        Connection Type: ${type}<br>
+        Units Consumed: ${units}<br>
+        Rate per Unit: Rs. ${rate}<br>
+        <strong>Total Bill: Rs. ${totalBill}</strong>
+      `;
+    }
+  </script>
+</body>
+</html>
